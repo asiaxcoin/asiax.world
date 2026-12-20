@@ -465,17 +465,17 @@
         if (!network[2]) {
           timeLeftSeconds = Math.floor((SILVER_DEADLINE - timeElapsed) / 1000);
           timerTitle.textContent = 'Silver Pool Entry';
-          timerNote.textContent = 'Join within 180 days of first investment';
+          timerNote.textContent = 'Join within 180 days of first Participate';
           timerIcon.style.color = '#c0c0c0';
         } else if (!network[3]) {
           timeLeftSeconds = Math.floor((GOLD_DEADLINE - timeElapsed) / 1000);
           timerTitle.textContent = 'Gold Pool Entry';
-          timerNote.textContent = 'Join within 360 days of first investment';
+          timerNote.textContent = 'Join within 360 days of first Participate';
           timerIcon.style.color = '#ffd700';
         } else if (!network[4]) {
           timeLeftSeconds = Math.floor((PLATINUM_DEADLINE - timeElapsed) / 1000);
           timerTitle.textContent = 'Platinum Pool Entry';
-          timerNote.textContent = 'Join within 720 days of first investment';
+          timerNote.textContent = 'Join within 720 days of first Participate';
           timerIcon.style.color = '#00d4ff';
         }
 
@@ -597,13 +597,13 @@
     if (!signer || !contract) return alert('Connect wallet first');
     disableBtn('claimIncomeBtn', true);
     try {
-      setStatus('Claiming income to internal wallet...', '');
+      setStatus('Claiming Rewards to internal wallet...', '');
       const tx = await contract.withdraw();
       await tx.wait();
-      setStatus('Income moved to Internal Wallet!', 'success');
+      setStatus('Rewards moved to Internal Wallet!', 'success');
       await loadData();
     } catch (err) {
-      console.error('Claim income error:', err);
+      console.error('Claim Rewards error:', err);
       setStatus(err.reason || err.message, 'error');
     } finally {
       disableBtn('claimIncomeBtn', false);
