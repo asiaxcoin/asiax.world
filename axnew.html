@@ -1,1 +1,501 @@
-a
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ASIAXPRO | Silver Lifetime Reward</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 184, 48, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 85% 90%, rgba(184, 134, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #0c0d14 0%, #07070b 100%);
+      color: #f8f9fc;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #171824 0%, #101119 100%);
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.72),
+        0 0 28px rgba(212, 175, 55, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff0b3 0%, #f5c842 45%, #c98f16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(245, 200, 66, 0.25));
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #b8bdd0;
+      margin-top: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .connect-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe899 0%, #e8b931 55%, #b8840f 100%);
+      color: #0e0e12;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(232, 185, 49, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-bottom: 16px;
+    }
+
+    .connect-btn:active {
+      transform: scale(0.98);
+    }
+
+    .wallet-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #1d2030;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #e4e7f2;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .badge-silver {
+      background: rgba(0, 230, 118, 0.14);
+      color: #00e676;
+      border: 1px solid rgba(0, 230, 118, 0.45);
+    }
+
+    .badge-none {
+      background: rgba(255, 92, 108, 0.14);
+      color: #ff6b7a;
+      border: 1px solid rgba(255, 92, 108, 0.45);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #1f2233 0%, #171926 100%);
+      border: 1px solid rgba(245, 200, 66, 0.18);
+      border-top: 2px solid rgba(245, 200, 66, 0.55);
+      border-radius: 15px;
+      padding: 14px 10px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #a9b0c7;
+      margin-bottom: 7px;
+      line-height: 1.3;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffdc73;
+      word-break: break-word;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.08) 0%, rgba(23, 25, 38, 0.9) 100%);
+      border: 1px dashed rgba(245, 200, 66, 0.5);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: #b8bdd0;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .timer-value {
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1.2px;
+      text-shadow: 0 0 14px rgba(245, 200, 66, 0.25);
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffe899 0%, #e8b931 55%, #b8840f 100%);
+      color: #0e0e12;
+      box-shadow: 0 6px 22px rgba(232, 185, 49, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .action-btn:disabled {
+      background: #262938;
+      color: #7d839b;
+      border: 1px solid #32364a;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .back-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px;
+      margin-top: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffdc73;
+      background: rgba(245, 200, 66, 0.08);
+      border: 1px solid rgba(245, 200, 66, 0.4);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+      background: rgba(245, 200, 66, 0.16);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 12.5px;
+      text-align: center;
+      min-height: 18px;
+      color: #ffdc73;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      font-size: 11px;
+      color: #848aa3;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 380px) {
+      .container {
+        padding: 18px 14px;
+        border-radius: 18px;
+      }
+      .brand {
+        font-size: 24px;
+      }
+      .stat-value {
+        font-size: 16px;
+      }
+      .timer-value {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">ASIAXPRO</div>
+      <div class="subtitle">Silver Lifetime Reward</div>
+    </div>
+
+    <button id="connectBtn" class="connect-btn" onclick="connectWallet()">
+      Connect Wallet (Polygon)
+    </button>
+
+    <div id="walletBar" class="wallet-bar">
+      <span id="walletAddress">0x0000...0000</span>
+      <span id="silverBadge" class="badge badge-none">Checking...</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Reward Pool Balance</div>
+        <div id="poolBalance" class="stat-value">0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Your Wallet Balance</div>
+        <div id="userBalance" class="stat-value">0.00</div>
+      </div>
+    </div>
+
+    <!-- CLAIM SECTION ONLY -->
+    <div class="timer-box">
+      <div id="timerLabel" class="timer-label">Next Claim Status</div>
+      <div id="timerValue" class="timer-value">--:--:--</div>
+    </div>
+
+    <button id="claimBtn" class="action-btn" disabled onclick="claimReward()">
+      Claim Your Reward
+    </button>
+
+    <div id="statusMsg" class="status-msg"></div>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+
+    <div class="footer-note">
+      100% DECENTRALISED REWORDS<br />
+      Claim every 8 hours (Silver Members Only)
+    </div>
+  </div>
+
+  <script>
+    // ==============================================
+    // UPDATE THIS ADDRESS BEFORE GOING LIVE
+    // ==============================================
+    const REWARD_CONTRACT_ADDRESS = "0x8f0977b7F8e3E1952E90c67b504d97aDCB086A6B";
+    const PRO_TOKEN_ADDRESS = "0xFDAD61BC86947168034d1Fb708F1cDde920572A6";
+    const POLYGON_CHAIN_ID = "0x89"; // 137
+
+    const REWARD_ABI = [
+      "function isSilverMember(address user) view returns (bool)",
+      "function canClaim(address user) view returns (bool)",
+      "function nextClaimTime(address user) view returns (uint256)",
+      "function availableRewards() view returns (uint256)",
+      "function claimReward()"
+    ];
+
+    const ERC20_ABI = [
+      "function balanceOf(address account) view returns (uint256)"
+    ];
+
+    let provider, signer, userAddress;
+    let rewardContract, proContract;
+    let countdownInterval = null;
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("statusMsg");
+      el.style.color = isError ? "#ff6b7a" : "#ffdc73";
+      el.innerText = msg;
+    }
+
+    async function ensurePolygonNetwork() {
+      const chainId = await window.ethereum.request({ method: "eth_chainId" });
+      if (chainId !== POLYGON_CHAIN_ID) {
+        try {
+          await window.ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: POLYGON_CHAIN_ID }]
+          });
+        } catch (err) {
+          if (err.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: POLYGON_CHAIN_ID,
+                chainName: "Polygon Mainnet",
+                nativeCurrency: { name: "POL", symbol: "POL", decimals: 18 },
+                rpcUrls: ["https://polygon-rpc.com/"],
+                blockExplorerUrls: ["https://polygonscan.com/"]
+              }]
+            });
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    async function connectWallet() {
+      if (!window.ethereum) {
+        setStatus("Only MetaMask, Bitget, Trust ya SafePal DApp browser mein open karein.", true);
+        return;
+      }
+
+      try {
+        setStatus("Connecting wallet...");
+        await ensurePolygonNetwork();
+
+        provider = new ethers.providers.Web3Provider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        signer = provider.getSigner();
+        userAddress = await signer.getAddress();
+
+        rewardContract = new ethers.Contract(REWARD_CONTRACT_ADDRESS, REWARD_ABI, signer);
+        proContract = new ethers.Contract(PRO_TOKEN_ADDRESS, ERC20_ABI, signer);
+
+        document.getElementById("connectBtn").style.display = "none";
+        document.getElementById("walletBar").style.display = "flex";
+        document.getElementById("walletAddress").innerText =
+          userAddress.slice(0, 6) + "..." + userAddress.slice(-4);
+
+        setStatus("Wallet connected!");
+        await refreshData();
+      } catch (err) {
+        setStatus(err.message || "Wallet Not connected.", true);
+      }
+    }
+
+    async function refreshData() {
+      if (!userAddress || !rewardContract) return;
+
+      try {
+        const [poolBal, userBal, isSilver, eligible, nextTime] = await Promise.all([
+          rewardContract.availableRewards(),
+          proContract.balanceOf(userAddress),
+          rewardContract.isSilverMember(userAddress),
+          rewardContract.canClaim(userAddress),
+          rewardContract.nextClaimTime(userAddress)
+        ]);
+
+        document.getElementById("poolBalance").innerText =
+          Number(ethers.utils.formatEther(poolBal)).toFixed(2);
+        document.getElementById("userBalance").innerText =
+          Number(ethers.utils.formatEther(userBal)).toFixed(2);
+
+        const badge = document.getElementById("silverBadge");
+        if (isSilver) {
+          badge.className = "badge badge-silver";
+          badge.innerText = "Silver Member";
+        } else {
+          badge.className = "badge badge-none";
+          badge.innerText = "Not Silver";
+        }
+
+        const claimBtn = document.getElementById("claimBtn");
+        const poolEnough = poolBal.gte(ethers.utils.parseEther("0.0001"));
+
+        if (countdownInterval) clearInterval(countdownInterval);
+
+        if (!isSilver) {
+          document.getElementById("timerLabel").innerText = "Eligibility";
+          document.getElementById("timerValue").innerText = "Silver Only";
+          claimBtn.disabled = true;
+          claimBtn.innerText = "Not Eligible";
+        } else if (!poolEnough) {
+          document.getElementById("timerLabel").innerText = "Pool Status";
+          document.getElementById("timerValue").innerText = "Low Balance";
+          claimBtn.disabled = true;
+          claimBtn.innerText = "Pool Empty";
+        } else if (eligible) {
+          document.getElementById("timerLabel").innerText = "Reward Status";
+          document.getElementById("timerValue").innerText = "READY NOW";
+          claimBtn.disabled = false;
+          claimBtn.innerText = "Claim Your coins";
+        } else {
+          claimBtn.disabled = true;
+          claimBtn.innerText = "Wait for 8 Hours";
+          startCountdown(nextTime.toNumber());
+        }
+      } catch (err) {
+        setStatus("Data load error:2.", true);
+      }
+    }
+
+    function startCountdown(targetTimestamp) {
+      const updateTimer = () => {
+        const now = Math.floor(Date.now() / 1000);
+        const diff = targetTimestamp - now;
+
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          refreshData();
+          return;
+        }
+
+        const hrs = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const mins = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const secs = String(diff % 60).padStart(2, "0");
+
+        document.getElementById("timerLabel").innerText = "Next Claim In";
+        document.getElementById("timerValue").innerText = `${hrs}:${mins}:${secs}`;
+      };
+
+      updateTimer();
+      countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    async function claimReward() {
+      if (!rewardContract) return;
+      const btn = document.getElementById("claimBtn");
+      btn.disabled = true;
+
+      try {
+        setStatus("Claim transaction confirm karein...");
+        const tx = await rewardContract.claimReward();
+        setStatus("Transaction pending...");
+        await tx.wait();
+        setStatus("Success! Coins aapke wallet mein aa gaye.");
+        await refreshData();
+      } catch (err) {
+        setStatus(err.reason || err.message || "Claim failed.", true);
+        await refreshData();
+      }
+    }
+  </script>
+</body>
+</html>
